@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.isaiahodhner.jspaint</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>JS Paint</name>
+  <summary>Classic MS Paint remake with extra features</summary>
+  <developer id="io.isaiahodhner">
+    <name>Isaiah Odhner</name>
+  </developer>
+  <description>
+    <p>
+      JS Paint is a pixel-perfect remake of classic MS Paint (Windows 95, 98, and XP era)
+      brought into the modern era with extra features while keeping the classic simplicity.
+    </p>
+    <p>Features include:</p>
+    <ul>
+      <li>Faithful recreation of every classic MS Paint tool, menu, and keyboard shortcut</li>
+      <li>Unlimited, nonlinear undo and redo history tree</li>
+      <li>Transparent image editing and modern image format support (PNG, JPEG, BMP, GIF, TIFF, WebP, AVIF, ICO)</li>
+      <li>Multiple themes including Classic, Modern, Dark, Winter, Occult, and Bubblegum</li>
+      <li>Color palette import and export across many formats</li>
+      <li>Accessibility features including Enlarge UI, Quick Undo Button, Dwell Clicker, Head Tracker, and Speech Recognition</li>
+      <li>Animated GIF export from document history</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.isaiahodhner.jspaint.desktop</launchable>
+  <provides>
+    <binary>jspaint</binary>
+  </provides>
+  <url type="homepage">https://jspaint.app</url>
+  <url type="bugtracker">https://github.com/1j01/jspaint/issues</url>
+  <url type="vcs-browser">https://github.com/1j01/jspaint</url>
+  <url type="donation">https://paypal.me/isaiahodhner</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>JS Paint main editor window</caption>
+      <image>https://raw.githubusercontent.com/1j01/jspaint/master/images/meta/main-screenshot.png</image>
+    </screenshot>
+  </screenshots>
+  <recommends>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </recommends>
+  <supports>
+    <control>voice</control>
+  </supports>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.1.0" date="2026-04-10">
+      <description>
+        <p>Added AppImage build, macOS menu bar integration, Bubblegum theme, Head Tracker, Text Toolbar with vertical text support, and numerous bug fixes.</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2022-08-02">
+      <description>
+        <p>Initial desktop release with classic MS Paint tools, themes, unlimited undo history, and accessibility features.</p>
+      </description>
+    </release>
+  </releases>
+</component>

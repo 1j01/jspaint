@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=JS Paint
+GenericName=Image Editor
+Comment=Classic MS Paint clone with extra features
+Exec=jspaint %f
+Icon=io.isaiahodhner.jspaint
+Terminal=false
+Type=Application
+Categories=Graphics;2DGraphics;RasterGraphics;
+MimeType=image/bmp;image/gif;image/jpeg;image/png;image/tiff;image/webp;image/avif;image/x-icon;image/vnd.microsoft.icon;image/x-win-bitmap;image/x-icns;application/x-gimp-palette;
+Keywords=paint;jspaint;mspaint;Microsoft Paint;paintbrush;drawing;image;picture;editor;canvas;pixel art;retro;png;jpeg;bmp;gif;
+StartupWMClass=jspaint
+StartupNotify=true
