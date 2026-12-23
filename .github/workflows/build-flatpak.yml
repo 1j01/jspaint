@@ -1,0 +1,88 @@
+name: Build Flatpak
+
+on:
+  push:
+    branches:
+      - master
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Flatpak (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-25.08
+      options: --privileged
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate desktop entry and AppStream metadata
+        run: |
+          desktop-file-validate flatpak/io.isaiahodhner.jspaint.desktop
+          appstreamcli validate --pedantic --no-net --explain flatpak/io.isaiahodhner.jspaint.metainfo.xml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Package Electron app
+        run: npm run electron:package
+        env:
+          JSPAINT_OFFICIAL_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') && github.repository == '1j01/jspaint' && 'true' || '' }}
+
+      - name: Build Flatpak bundle
+        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          manifest-path: flatpak/io.isaiahodhner.jspaint.yml
+          bundle: jspaint-${{ matrix.arch }}.flatpak
+          artifact-name: jspaint-${{ matrix.arch }}.flatpak
+          arch: ${{ matrix.arch }}
+          branch: ${{ startsWith(github.ref, 'refs/tags/v') && 'stable' || 'master' }}
+          cache: false
+
+  release:
+    name: Attach Flatpak bundles to Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download Flatpak artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: jspaint-*.flatpak
+          path: flatpak-bundles
+          merge-multiple: true
+
+      - name: Upload Flatpak bundles to GitHub Release
+        uses: ncipollo/release-action@v1.20.0
+        with:
+          artifacts: flatpak-bundles/*.flatpak
+          allowUpdates: true
+          omitBodyDuringUpdate: true
+          omitNameDuringUpdate: true
+          tag: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          draft: true

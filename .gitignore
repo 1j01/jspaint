@@ -8,6 +8,12 @@ __diff_output__
 # electron forge output
 out/
 
+# flatpak build output
+.flatpak-builder/
+flatpak_app/
+repo/
+*.flatpak
+
 # npm
 node_modules/
 *.log

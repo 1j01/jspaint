@@ -1,0 +1,60 @@
+app-id: io.isaiahodhner.jspaint
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '25.08'
+command: jspaint
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --share=network
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: jspaint
+    buildsystem: simple
+    build-commands:
+      - cp -a app /app/main
+      - install -Dm755 run.sh /app/bin/jspaint
+      - install -Dm644 io.isaiahodhner.jspaint.desktop /app/share/applications/io.isaiahodhner.jspaint.desktop
+      - install -Dm644 io.isaiahodhner.jspaint.metainfo.xml /app/share/metainfo/io.isaiahodhner.jspaint.metainfo.xml
+      - install -Dm644 16x16.png /app/share/icons/hicolor/16x16/apps/io.isaiahodhner.jspaint.png
+      - install -Dm644 32x32.png /app/share/icons/hicolor/32x32/apps/io.isaiahodhner.jspaint.png
+      - install -Dm644 48x48.png /app/share/icons/hicolor/48x48/apps/io.isaiahodhner.jspaint.png
+      - install -Dm644 128x128.png /app/share/icons/hicolor/128x128/apps/io.isaiahodhner.jspaint.png
+      - install -Dm644 512x512.png /app/share/icons/hicolor/512x512/apps/io.isaiahodhner.jspaint.png
+      - install -Dm644 jspaint.svg /app/share/icons/hicolor/scalable/apps/io.isaiahodhner.jspaint.svg
+    sources:
+      - type: dir
+        path: ../out/JS Paint-linux-x64
+        dest: app
+        only-arches:
+          - x86_64
+      - type: dir
+        path: ../out/JS Paint-linux-arm64
+        dest: app
+        only-arches:
+          - aarch64
+      - type: file
+        path: run.sh
+      - type: file
+        path: io.isaiahodhner.jspaint.desktop
+      - type: file
+        path: io.isaiahodhner.jspaint.metainfo.xml
+      - type: file
+        path: ../images/icons/16x16.png
+      - type: file
+        path: ../images/icons/32x32.png
+      - type: file
+        path: ../images/icons/48x48.png
+      - type: file
+        path: ../images/icons/128x128.png
+      - type: file
+        path: ../images/icons/512x512.png
+      - type: file
+        path: ../images/icons/jspaint.svg
